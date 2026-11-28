@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mostafa Amer · Portfolio</title>
+<meta name="description" content="AI software engineer. Twelve live projects you can use right on this page: LLM agents, RAG, MCP, a compiler, ML models and a robotics study.">
+<meta property="og:title" content="Mostafa Amer · Portfolio">
+<meta property="og:description" content="Twelve live projects you can use right on this page.">
+<meta property="og:image" content="https://mostafaamer1234.github.io/assets/preview.png">
+<meta name="theme-color" content="#0d0e11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0e11; --bg-2:#14161b; --line:#262a33; --line-2:#323744;
+  --ink:#eceef2; --ink-2:#a3a9b6; --ink-3:#6c7383;
+  --chrome:#181b21; --chrome-2:#1f232b; --viewport:#ffffff;
+  --accent:#7aa2ff; --glow:rgba(122,162,255,.18);
+  --radius:16px;
+  --serif:"Instrument Serif", ui-serif, Georgia, serif;
+  --sans:"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f4f2ee; --bg-2:#ebe8e2; --line:#dcd8d0; --line-2:#cbc6bc;
+    --ink:#17181b; --ink-2:#555a63; --ink-3:#8a8f98;
+    --chrome:#fbfaf8; --chrome-2:#f0eee9; --glow:rgba(60,90,200,.12);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f4f2ee; --bg-2:#ebe8e2; --line:#dcd8d0; --line-2:#cbc6bc;
+  --ink:#17181b; --ink-2:#555a63; --ink-3:#8a8f98;
+  --chrome:#fbfaf8; --chrome-2:#f0eee9; --glow:rgba(60,90,200,.12);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  min-height:100svh; overflow-x:hidden;
+  background-image:
+    radial-gradient(1200px 600px at 50% 18%, var(--glow), transparent 70%),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:auto, 56px 56px, 56px 56px;
+  background-position:center, center -1px, -1px center;
+  background-attachment:fixed;
+  transition:background-color .3s;
+}
+body::before{ /* fade the grid toward the edges */
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(ellipse at 50% 40%, transparent 30%, var(--bg) 78%);
+}
+a{color:inherit}
+.wrap{position:relative; z-index:1; max-width:1280px; margin:0 auto; padding:0 24px}
+
+/* ---------- header ---------- */
+.top{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding:40px 0 24px; flex-wrap:wrap}
+.who h1{font-family:var(--serif); font-weight:400; font-size:clamp(40px,6vw,64px); line-height:.95; margin:0; letter-spacing:-.01em}
+.who h1 em{font-style:italic; color:var(--ink-2)}
+.who p{margin:12px 0 0; color:var(--ink-2); max-width:620px; font-size:16px}
+.who p b{color:var(--ink); font-weight:500}
+.links{display:flex; gap:8px; flex-wrap:wrap}
+.pill{
+  display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 14px;
+  border:1px solid var(--line-2); border-radius:999px; text-decoration:none;
+  font-size:13px; color:var(--ink); background:color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter:blur(8px); transition:border-color .15s, background .15s; cursor:pointer; font-family:inherit;
+}
+.pill:hover{border-color:var(--ink-3); background:var(--bg-2)}
+.pill svg{width:15px; height:15px}
+
+/* ---------- project picker ---------- */
+.picker{display:flex; gap:8px; overflow-x:auto; padding:4px 2px 14px; scrollbar-width:none; scroll-snap-type:x proximity; mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.picker::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto; scroll-snap-align:start; display:flex; flex-direction:column; align-items:flex-start; gap:1px;
+  min-width:132px; padding:9px 14px 10px; border-radius:12px; cursor:pointer; text-align:left;
+  background:color-mix(in srgb, var(--bg-2) 80%, transparent); border:1px solid var(--line);
+  color:var(--ink); font:inherit; transition:transform .15s, border-color .15s, background .15s;
+}
+.chip:hover{border-color:var(--line-2); transform:translateY(-1px)}
+.chip .n{font-weight:500; font-size:14px; display:flex; align-items:center; gap:8px; white-space:nowrap}
+.chip .n i{width:8px; height:8px; border-radius:50%; background:var(--c); box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent)}
+.chip .k{font-size:11.5px; color:var(--ink-3); font-family:var(--mono); white-space:nowrap}
+.chip[aria-selected="true"]{border-color:var(--c); background:color-mix(in srgb, var(--c) 12%, var(--bg-2))}
+.chip:focus-visible,.pill:focus-visible,.icon:focus-visible,.nav:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* ---------- the window ---------- */
+.stage{display:grid; grid-template-columns:44px 1fr 44px; align-items:center; gap:14px}
+.nav{
+  width:44px; height:44px; border-radius:50%; border:1px solid var(--line-2); background:var(--bg-2); color:var(--ink);
+  display:grid; place-items:center; cursor:pointer; transition:background .15s, transform .15s;
+}
+.nav:hover{background:var(--chrome-2); transform:scale(1.05)}
+.nav svg{width:18px; height:18px}
+.win{
+  --c:var(--accent);
+  position:relative; border-radius:var(--radius); overflow:hidden; background:var(--chrome);
+  border:1px solid var(--line-2);
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 40px 80px -30px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.2), 0 0 90px -30px var(--c);
+  transition:box-shadow .5s;
+}
+.bar{display:flex; align-items:center; gap:10px; height:46px; padding:0 12px; background:var(--chrome); border-bottom:1px solid var(--line)}
+.dots{display:flex; gap:7px; padding:0 4px}
+.dots span{width:12px; height:12px; border-radius:50%; background:var(--line-2)}
+.win:hover .dots span:nth-child(1){background:#ff5f57}
+.win:hover .dots span:nth-child(2){background:#febc2e}
+.win:hover .dots span:nth-child(3){background:#28c840}
+.url{
+  flex:1; min-width:0; height:30px; border-radius:8px; background:var(--chrome-2); border:1px solid var(--line);
+  display:flex; align-items:center; gap:8px; padding:0 12px; font-family:var(--mono); font-size:12.5px; color:var(--ink-2);
+}
+.url svg{width:12px; height:12px; flex:0 0 auto; color:var(--ink-3)}
+.url span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.url b{color:var(--ink); font-weight:500}
+.icon{width:32px; height:32px; border-radius:8px; border:0; background:transparent; color:var(--ink-2); display:grid; place-items:center; cursor:pointer; text-decoration:none}
+.icon:hover{background:var(--chrome-2); color:var(--ink)}
+.icon svg{width:16px; height:16px}
+.view{position:relative; height:clamp(520px, 72svh, 880px); background:var(--viewport)}
+.view iframe{position:absolute; inset:0; width:100%; height:100%; border:0; background:#fff; visibility:hidden}
+.view iframe.on{visibility:visible}
+.loader{
+  position:absolute; inset:0; display:grid; place-items:center; background:var(--chrome); z-index:2;
+  transition:opacity .35s; text-align:center; color:var(--ink-2);
+}
+.loader.gone{opacity:0; pointer-events:none}
+.loader .ring{width:38px; height:38px; margin:0 auto 14px; border-radius:50%; border:3px solid var(--line-2); border-top-color:var(--c); animation:spin .8s linear infinite}
+.loader .t{font-family:var(--serif); font-size:28px; color:var(--ink)}
+.loader .s{font-size:13px; margin-top:4px}
+.loader .slow{margin-top:14px; font-size:13px; opacity:0; transition:opacity .3s}
+.loader .slow.show{opacity:1}
+.loader .slow a{color:var(--c)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* maximized */
+.win.max{position:fixed; inset:12px; z-index:50; border-radius:14px}
+.win.max .view{height:calc(100svh - 24px - 46px)}
+.scrim{position:fixed; inset:0; background:rgba(0,0,0,.55); backdrop-filter:blur(4px); z-index:49; opacity:0; pointer-events:none; transition:opacity .25s}
+.scrim.on{opacity:1; pointer-events:auto}
+
+/* ---------- details under the window ---------- */
+.info{display:grid; grid-template-columns:1.4fr 1fr; gap:28px; margin:22px 58px 0; padding:22px 0 8px; border-top:1px solid var(--line)}
+.info h2{font-family:var(--serif); font-weight:400; font-size:34px; line-height:1.05; margin:0 0 8px}
+.info h2 small{display:block; font-family:var(--mono); font-size:12px; color:var(--ink-3); letter-spacing:.04em; text-transform:uppercase; margin-bottom:6px}
+.info p{margin:0; color:var(--ink-2); font-size:15.5px; max-width:62ch}
+.side{display:flex; flex-direction:column; gap:14px; align-items:flex-start}
+.tags{display:flex; flex-wrap:wrap; gap:6px}
+.tags span{font-family:var(--mono); font-size:12px; padding:4px 9px; border-radius:6px; background:var(--bg-2); border:1px solid var(--line); color:var(--ink-2)}
+.acts{display:flex; gap:8px; flex-wrap:wrap}
+.count{font-family:var(--mono); font-size:12px; color:var(--ink-3)}
+.hint{font-size:12.5px; color:var(--ink-3)}
+.hint kbd{font-family:var(--mono); font-size:11px; padding:1px 6px; border:1px solid var(--line-2); border-bottom-width:2px; border-radius:5px; color:var(--ink-2)}
+
+footer{margin:56px 0 0; padding:24px 0 40px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; color:var(--ink-3); font-size:13px}
+footer p{margin:0; max-width:720px}
+footer b{color:var(--ink-2); font-weight:500}
+
+.swap{animation:swap .4s ease}
+@keyframes swap{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+@media (max-width: 860px){
+  .wrap{padding:0 16px}
+  .top{padding:28px 0 18px}
+  .stage{grid-template-columns:1fr}
+  .nav{display:none}
+  .view{height:72svh}
+  .info{grid-template-columns:1fr; margin:18px 0 0; gap:18px}
+  .hide-sm{display:none}
+}
+@media (prefers-reduced-motion: reduce){ *{animation:none!important; transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="who">
+      <h1>Mostafa Amer <em>· AI engineer</em></h1>
+      <p>I build LLM systems, evaluations and ML tools that hold up when real people use them. <b>Every project here is live: pick one and use it in the window below.</b></p>
+    </div>
+    <nav class="links" aria-label="Profiles">
+      <a class="pill" href="https://github.com/mostafaamer1234" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+      <a class="pill" href="https://www.linkedin.com/in/mostafa-amer-a27b31291/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+      <button class="pill" id="theme" type="button" aria-label="Toggle light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><span>Theme</span></button>
+    </nav>
+  </header>
+
+  <div class="picker" id="picker" role="tablist" aria-label="Projects"></div>
+
+  <main class="stage">
+    <button class="nav" id="prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <section class="win" id="win" aria-label="Live project">
+      <div class="bar">
+        <div class="dots hide-sm" aria-hidden="true"><span></span><span></span><span></span></div>
+        <button class="icon" id="reload" type="button" title="Reload" aria-label="Reload project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></button>
+        <div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="url"></span></div>
+        <button class="icon" id="max" type="button" title="Expand (F)" aria-label="Expand window"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <a class="icon" id="open" href="#" target="_blank" rel="noopener" title="Open in a new tab" aria-label="Open in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg></a>
+      </div>
+      <div class="view" id="view">
+        <div class="loader" id="loader">
+          <div><div class="ring"></div><div class="t" id="lt"></div><div class="s">Starting the app…</div>
+          <div class="slow" id="slow">Taking a while? Some apps wake from sleep on first visit. <a id="slowlink" href="#" target="_blank" rel="noopener">Open it in a new tab</a></div></div>
+        </div>
+      </div>
+    </section>
+    <button class="nav" id="next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </main>
+  <div class="scrim" id="scrim"></div>
+
+  <section class="info" id="info" aria-live="polite">
+    <div>
+      <h2 id="title"><small id="kind"></small><span id="name"></span></h2>
+      <p id="desc"></p>
+    </div>
+    <div class="side">
+      <div class="tags" id="tags"></div>
+      <div class="acts">
+        <a class="pill" id="code" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Source code</a>
+        <a class="pill" id="open2" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>Full screen tab</a>
+      </div>
+      <div class="count" id="count"></div>
+      <div class="hint hide-sm"><kbd>←</kbd> <kbd>→</kbd> switch projects · <kbd>F</kbd> expand · <kbd>Esc</kbd> shrink</div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Mostafa Amer</b> · B.S. Computer Science, Penn State (2026) · incoming M.S. in AI Engineering, Penn State. AI robotics R&amp;D at a stealth startup in San Francisco and AI evaluation work for frontier labs.</p>
+    <p>Python · TypeScript · MCP · RAG · PyTorch · LeRobot · LLVM</p>
+  </footer>
+</div>
+
+<script>
+const GH = "https://github.com/mostafaamer1234/";
+const PROJECTS = [
+  { id:"advisor", name:"AI Academic Advisor", kind:"Multi-agent LLM", c:"#8b7cff",
+    url:"https://ai-advisor-mostafa.vercel.app", repo:"AI_ACADEMIC_ADVISOR",
+    desc:"A multi-agent advisor (orchestrator, executor, finalizer) that reads a student's transcript, answers degree questions with retrieval over the course catalog, and builds prerequisite-aware graduation plans. Backed by 124 pipeline tests and a catalog-based evaluation of the plans it generates.",
+    tags:["Multi-agent","RAG","Planning","Evals"] },
+  { id:"govcloud", name:"GovCloud MCP Agent", kind:"Secure AI tooling", c:"#3ccf91",
+    url:"https://govcloud-mcp-agent.vercel.app", repo:"govcloud-mcp-agent",
+    desc:"An MCP tool server for regulated environments: enforced mutual TLS, scoped tokens, a zero-egress guard, grounded RAG with citations, and a hash-chained audit log that shows tampering. 17 tests, including end-to-end mTLS.",
+    tags:["MCP","mTLS","RAG","Security"] },
+  { id:"researchllm", name:"ResearchLLM", kind:"Research · Design thinking", c:"#ff8a5b",
+    url:"https://researchllm-reu.vercel.app", repo:"MultiAgent-LLM-DesignThinking-REU",
+    desc:"Penn State MC-REU research comparing a single-prompt LLM with a multi-agent system that searches the web and role-plays users. The multi-agent system won 9 of 9 LLM-judge verdicts.",
+    tags:["Multi-agent","Web search","LLM-as-judge"] },
+  { id:"jayd", name:"Jayd", kind:"Programming language", c:"#f5c451",
+    url:"https://jayd-lang.vercel.app", repo:"jayd-lang",
+    desc:"A statically typed, Python-readable language with ownership and borrow checking and escape analysis. It compiles to LLVM IR and native code, and runs 24 to 117 times faster than CPython on its benchmarks.",
+    tags:["Compiler","LLVM","Type systems"] },
+  { id:"goalforecast", name:"GoalForecast", kind:"Sports ML", c:"#4cc9f0",
+    url:"https://goalforecast.vercel.app", repo:"GoalForecast-ML_Score_Predictor",
+    desc:"A football score predictor tested with a walk-forward backtest on six real Premier League seasons and compared against bookmaker odds.",
+    tags:["Backtesting","Bookmaker odds","FastAPI","React"] },
+  { id:"factlens", name:"FactLens", kind:"NLP · Misinformation", c:"#ff5d73",
+    url:"https://factlens-mostafa.vercel.app", repo:"FactLens-ML_Misinformation_Detection",
+    desc:"A fake-news classifier with topic clustering. Its leakage study shows that the popular Kaggle dataset can be solved from a Reuters shortcut, and it re-tests the model across datasets on LIAR.",
+    tags:["NLP","scikit-learn","Leakage study"] },
+  { id:"keynes", name:"KeynesAI", kind:"Finance ML", c:"#a3e635",
+    url:"https://keynesai.vercel.app", repo:"KeynesAI",
+    desc:"A stock analysis and portfolio app. Its ML direction model is evaluated walk-forward with no data leakage and compared against buy-and-hold.",
+    tags:["Flask","Walk-forward eval","Time series"] },
+  { id:"bottles", name:"Bottle Detector", kind:"Computer vision", c:"#38bdf8",
+    url:"https://bottle-detector-yolo.vercel.app", repo:"bottle-brand-detection",
+    desc:"Branded versus generic bottle detection with YOLO11 running in your browser, ported from an original MATLAB YOLOv2 model. mAP@0.5 of 0.995 and mAP@0.5:0.95 of 0.807.",
+    tags:["YOLO11","ONNX in browser","MATLAB"] },
+  { id:"flood", name:"FloodClusterMST", kind:"Algorithms", c:"#60a5fa",
+    url:"https://floodclustermst.vercel.app", repo:"FloodClusterMST",
+    desc:"Flood-risk clustering on a terrain grid using Kruskal's minimum spanning tree and k-cluster cuts, checked against networkx.",
+    tags:["Graphs","Kruskal MST","Flask","React"] },
+  { id:"videoreach", name:"Video Reach", kind:"Data science", c:"#f472b6",
+    url:"https://video-reach.vercel.app", repo:"YoutubeMLprediction",
+    desc:"YouTube popularity and engagement models built on API data and scraped data, evaluated with cross-validation against baselines.",
+    tags:["Regression","Cross-validation","Feature work"] },
+  { id:"pulse", name:"Pulse Clusters", kind:"Algorithms · Signals", c:"#c084fc",
+    url:"https://pulse-clusters.vercel.app", repo:"unsupervised-clustering-of-time-series-segments",
+    desc:"Divide-and-conquer clustering, closest-pair search and Kadane analysis of 1,000 physiological signal segments, benchmarked against k-means, agglomerative and spectral clustering.",
+    tags:["Clustering","Divide and conquer","Time series"] },
+  { id:"robots", name:"Robot Policy Evals", kind:"Robot learning", c:"#fb923c",
+    url:"robot.html", repo:"robot-policy-evals", local:true,
+    desc:"A data-scaling study of ACT and Diffusion Policy on the LeRobot PushT task, with nested demonstration subsets and 100 rollouts per model scored with 95% Wilson intervals. Diffusion Policy rose from 5% to 28% success as demonstrations grew.",
+    tags:["LeRobot","PyTorch","Imitation learning","Statistics"] },
+];
+
+const $ = id => document.getElementById(id);
+const picker=$("picker"), view=$("view"), win=$("win"), loader=$("loader");
+const frames = new Map();      // id -> iframe, most recently used last
+const loaded = new Set();
+const MAX_LIVE = 4;            // keep a few apps alive so switching back keeps their state
+let current = -1, slowTimer, userScrolled = false;
+["wheel","touchmove","keydown"].forEach(ev=>addEventListener(ev,()=>{ userScrolled=true; },{passive:true}));
+
+PROJECTS.forEach((p,i)=>{
+  const b=document.createElement("button");
+  b.className="chip"; b.type="button"; b.role="tab"; b.id="tab-"+p.id;
+  b.style.setProperty("--c",p.c);
+  b.setAttribute("aria-selected","false"); b.tabIndex=-1;
+  b.innerHTML=`<span class="n"><i></i>${p.name}</span><span class="k">${p.kind}</span>`;
+  b.onclick=()=>show(i);
+  picker.appendChild(b);
+});
+
+function absUrl(p){ return p.local ? new URL(p.url, location.href).href : p.url; }
+
+function frameFor(p){
+  if(frames.has(p.id)){ const f=frames.get(p.id); frames.delete(p.id); frames.set(p.id,f); return f; }
+  const f=document.createElement("iframe");
+  f.title=p.name+" (live app)";
+  f.allow="camera; microphone; clipboard-read; clipboard-write; fullscreen; autoplay";
+  f.referrerPolicy="strict-origin-when-cross-origin";
+  // Some apps autofocus an input when they load, which makes the browser scroll this page.
+  // Put the scroll back unless the visitor has scrolled in the meantime.
+  const y=scrollY; userScrolled=false;
+  f.addEventListener("load",()=>{
+    loaded.add(p.id); if(PROJECTS[current]?.id===p.id) hideLoader();
+    setTimeout(()=>{ if(!userScrolled && !win.classList.contains("max")) scrollTo({top:y}); },60);
+  });
+  f.src=p.url;
+  view.appendChild(f);
+  frames.set(p.id,f);
+  while(frames.size>MAX_LIVE){             // drop the least recently used app
+    const [oldId,old]=frames.entries().next().value;
+    if(oldId===p.id) break;
+    old.remove(); frames.delete(oldId); loaded.delete(oldId);
+  }
+  return f;
+}
+
+function hideLoader(){ clearTimeout(slowTimer); loader.classList.add("gone"); $("slow").classList.remove("show"); }
+
+function show(i, {focus=false, push=true}={}){
+  i=(i+PROJECTS.length)%PROJECTS.length;
+  if(i===current) return;
+  current=i;
+  const p=PROJECTS[i], href=absUrl(p);
+  document.querySelectorAll(".chip").forEach((c,j)=>{
+    const on=j===i; c.setAttribute("aria-selected",on); c.tabIndex=on?0:-1;
+    if(on){ picker.scrollTo({left:c.offsetLeft-(picker.clientWidth-c.offsetWidth)/2, behavior:"smooth"}); if(focus) c.focus({preventScroll:true}); }
+  });
+  win.style.setProperty("--c",p.c);
+  const u=new URL(href);
+  $("url").innerHTML=`<b>${u.host}</b>${u.pathname==="/"?"":u.pathname}`;
+  $("open").href=$("open2").href=$("slowlink").href=href;
+  $("code").href=GH+p.repo;
+  $("lt").textContent=p.name;
+  const f=frameFor(p);
+  frames.forEach(x=>x.classList.toggle("on",x===f));
+  if(loaded.has(p.id)) hideLoader();
+  else{
+    loader.classList.remove("gone");
+    clearTimeout(slowTimer); slowTimer=setTimeout(()=>$("slow").classList.add("show"),9000);
+  }
+  $("kind").textContent=p.kind; $("name").textContent=p.name; $("desc").textContent=p.desc;
+  $("tags").innerHTML=p.tags.map(t=>`<span>${t}</span>`).join("");
+  $("count").textContent=`${String(i+1).padStart(2,"0")} / ${PROJECTS.length}`;
+  const info=$("info"); info.classList.remove("swap"); void info.offsetWidth; info.classList.add("swap");
+  if(push) history.replaceState(null,"","#"+p.id);
+  document.title=`${p.name} · Mostafa Amer`;
+}
+
+$("prev").onclick=()=>show(current-1);
+$("next").onclick=()=>show(current+1);
+$("reload").onclick=()=>{
+  const p=PROJECTS[current], f=frames.get(p.id); if(!f) return;
+  loaded.delete(p.id); loader.classList.remove("gone"); f.src=p.url;
+};
+function setMax(on){
+  win.classList.toggle("max",on); $("scrim").classList.toggle("on",on);
+  document.body.style.overflow=on?"hidden":"";
+  $("max").setAttribute("aria-label",on?"Shrink window":"Expand window");
+}
+$("max").onclick=()=>setMax(!win.classList.contains("max"));
+$("scrim").onclick=()=>setMax(false);
+
+picker.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"){ e.preventDefault(); show(current+1,{focus:true}); }
+  if(e.key==="ArrowLeft"){ e.preventDefault(); show(current-1,{focus:true}); }
+});
+document.addEventListener("keydown",e=>{
+  const t=e.target instanceof Element ? e.target : null;
+  if(t && (t.closest("input,textarea,select,[contenteditable]") || t.closest(".picker"))) return;
+  if(e.key==="Escape") setMax(false);
+  else if(e.key==="ArrowRight") show(current+1);
+  else if(e.key==="ArrowLeft") show(current-1);
+  else if(e.key.toLowerCase()==="f" && !e.metaKey && !e.ctrlKey) setMax(!win.classList.contains("max"));
+});
+
+// theme toggle (remembered per browser)
+const root=document.documentElement;
+try{ const t=localStorage.getItem("theme"); if(t) root.dataset.theme=t; }catch{}
+$("theme").onclick=()=>{
+  const dark = root.dataset.theme ? root.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try{ localStorage.setItem("theme",root.dataset.theme); }catch{}
+};
+
+const start=PROJECTS.findIndex(p=>"#"+p.id===location.hash);
+show(start<0?0:start,{push:start>=0});
+window.addEventListener("hashchange",()=>{ const k=PROJECTS.findIndex(p=>"#"+p.id===location.hash); if(k>=0) show(k,{push:false}); });
+</script>
+</body>
+</html>
